@@ -22,144 +22,194 @@
   }
   #boot.hide{opacity:0;transform:scale(1.15);pointer-events:none;}
 
-  .rings{position:relative;width:150px;height:150px;display:grid;place-items:center;}
+  .rings{position:relative;width:170px;height:170px;display:grid;place-items:center;}
   .ring{
-    position:absolute;border-radius:50%;border:2px solid transparent;
+    position:absolute;border-radius:50%;border:3px solid transparent;
     border-top-color:#00f7ff;border-right-color:rgba(0,247,255,.25);
     animation:spin 1.1s linear infinite;
   }
-  .ring:nth-child(1){width:150px;height:150px;}
-  .ring:nth-child(2){width:112px;height:112px;border-top-color:#00c896;
+  .ring:nth-child(1){width:170px;height:170px;}
+  .ring:nth-child(2){width:126px;height:126px;border-top-color:#00c896;
     border-right-color:rgba(0,200,150,.25);animation-duration:1.7s;animation-direction:reverse;}
-  .ring:nth-child(3){width:74px;height:74px;border-top-color:#a855f7;
+  .ring:nth-child(3){width:82px;height:82px;border-top-color:#a855f7;
     border-right-color:rgba(168,85,247,.25);animation-duration:2.4s;}
   @keyframes spin{to{transform:rotate(360deg);}}
 
   .boot-logo{
-    position:absolute;font-size:2rem;
+    position:absolute;font-size:2.4rem;
     animation:pop 1.6s ease-in-out infinite alternate;
-    filter:drop-shadow(0 0 14px #00f7ff);
+    filter:drop-shadow(0 0 16px #00f7ff);
   }
   @keyframes pop{from{transform:scale(.9);}to{transform:scale(1.12);}}
 
   .boot-title{
-    margin-top:28px;font-size:1.15rem;font-weight:700;letter-spacing:6px;
+    margin-top:30px;font-size:1.25rem;font-weight:700;letter-spacing:6px;
     animation:glow 1.3s ease-in-out infinite alternate;
   }
-  .boot-sub{margin-top:8px;font-size:.72rem;letter-spacing:3px;color:#7d7aa8;}
+  .boot-sub{margin-top:8px;font-size:.75rem;letter-spacing:3px;color:#7d7aa8;}
   @keyframes glow{
     from{text-shadow:0 0 8px rgba(0,247,255,.6);}
     to{text-shadow:0 0 24px #00f7ff,0 0 48px rgba(0,247,255,.7);}
   }
 
-  .bar{
-    margin-top:26px;width:200px;height:4px;border-radius:4px;
-    background:rgba(255,255,255,.1);overflow:hidden;
-  }
-  .bar i{
-    display:block;height:100%;width:0%;border-radius:4px;
+  .bar{margin-top:28px;width:220px;height:5px;border-radius:5px;
+    background:rgba(255,255,255,.1);overflow:hidden;}
+  .bar i{display:block;height:100%;width:0%;border-radius:5px;
     background:linear-gradient(90deg,#00c896,#00f7ff,#a855f7);
-    box-shadow:0 0 12px #00f7ff;
-    animation:load 2.2s ease forwards;
-  }
+    box-shadow:0 0 12px #00f7ff;animation:load 2.2s ease forwards;}
   @keyframes load{to{width:100%;}}
 
   /* ================= APP ================= */
   #app{
     opacity:0;transform:translateY(18px);
     transition:opacity .7s ease, transform .7s ease;
-    width:100%;max-width:470px;padding:18px 16px 40px;
+    width:100%;max-width:520px;padding:20px 16px 48px;
     display:flex;flex-direction:column;align-items:center;
   }
   #app.show{opacity:1;transform:translateY(0);}
 
   h1{
-    font-size:1.5rem;font-weight:800;letter-spacing:1px;margin:6px 0 4px;
-    text-shadow:0 0 18px rgba(0,247,255,.7);
+    font-size:1.85rem;font-weight:800;letter-spacing:1px;margin:8px 0 4px;
+    text-shadow:0 0 20px rgba(0,247,255,.75);
   }
-  .sub{font-size:.72rem;letter-spacing:2px;color:#8b88b8;margin-bottom:14px;}
+  .sub{font-size:.78rem;letter-spacing:3px;color:#8b88b8;margin-bottom:18px;}
 
   .status{
-    font-size:.78rem;padding:7px 16px;border-radius:999px;
+    font-size:.85rem;padding:9px 20px;border-radius:999px;
     border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);
-    display:flex;align-items:center;gap:8px;margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;margin-bottom:22px;
     transition:.3s;
   }
-  .status i{width:8px;height:8px;border-radius:50%;background:#ff4466;
+  .status i{width:9px;height:9px;border-radius:50%;background:#ff4466;
     box-shadow:0 0 10px #ff4466;animation:blink 1s infinite;}
   .status.on{border-color:rgba(0,255,136,.5);color:#00ff88;}
-  .status.on i{background:#00ff88;box-shadow:0 0 10px #00ff88;animation:none;}
+  .status.on i{background:#00ff88;box-shadow:0 0 12px #00ff88;animation:none;}
   @keyframes blink{50%{opacity:.25;}}
 
   /* ================= CARDS ================= */
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;}
   .card{
     position:relative;overflow:hidden;
-    background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+    background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
     border:1px solid rgba(255,255,255,.12);
-    border-radius:20px;padding:18px 14px;
-    display:flex;flex-direction:column;align-items:center;gap:12px;
+    border-radius:26px;padding:26px 16px 22px;
+    min-height:195px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
     backdrop-filter:blur(10px);
-    transition:transform .25s, box-shadow .25s, border-color .25s;
+    transition:transform .22s cubic-bezier(.34,1.56,.64,1),
+               box-shadow .25s, border-color .25s;
     cursor:pointer;
   }
-  .card:active{transform:scale(.96);}
+  .card:active{transform:scale(.94);}
   .card.active{
     border-color:rgba(0,255,136,.55);
-    box-shadow:0 0 26px rgba(0,255,136,.28), inset 0 0 22px rgba(0,255,136,.08);
+    box-shadow:0 0 34px rgba(0,255,136,.30), inset 0 0 26px rgba(0,255,136,.10);
   }
   .card::after{
-    content:'';position:absolute;inset:0;border-radius:20px;
-    background:radial-gradient(circle at 50% 0%,rgba(0,247,255,.22),transparent 70%);
-    opacity:0;transition:opacity .3s;
+    content:'';position:absolute;inset:0;border-radius:26px;
+    background:radial-gradient(circle at 50% 0%,rgba(0,247,255,.24),transparent 70%);
+    opacity:0;transition:opacity .3s;pointer-events:none;
   }
   .card.active::after{opacity:1;}
 
-  .ico{font-size:2rem;filter:drop-shadow(0 0 10px rgba(0,247,255,.5));transition:transform .3s;}
-  .card.active .ico{transform:scale(1.1);}
-  .name{font-size:.85rem;font-weight:700;letter-spacing:.5px;}
-  .state{font-size:.7rem;letter-spacing:1.5px;color:#8b88b8;}
-  .card.active .state{color:#00ff88;}
+  /* shine sweep when active */
+  .card.active::before{
+    content:'';position:absolute;top:0;left:-120%;width:55%;height:100%;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.30),transparent);
+    animation:sweep 2.8s ease-in-out infinite;pointer-events:none;
+  }
+  @keyframes sweep{0%{left:-120%;}55%{left:135%;}100%{left:135%;}}
+
+  /* press pop */
+  .card.press{animation:popbtn .32s ease;}
+  @keyframes popbtn{
+    0%{transform:scale(.94);}
+    55%{transform:scale(1.06);}
+    100%{transform:scale(1);}
+  }
+
+  .ico{font-size:3.4rem;line-height:1;filter:drop-shadow(0 0 14px rgba(0,247,255,.55));
+    transition:transform .3s;display:block;}
+  .card.active .ico{transform:scale(1.14);}
+
+  /* per-device animation */
+  .card.active .ico.spin{animation:spin 1.5s linear infinite;}
+  .card.active .ico.bulb{animation:bulbpulse 1.05s ease-in-out infinite alternate;}
+  .card.active .ico.flick{animation:flick 2.4s steps(1) infinite;}
+  .card.active .ico.deskglow{animation:deskglow 1.8s ease-in-out infinite alternate;}
+
+  @keyframes bulbpulse{
+    from{filter:drop-shadow(0 0 12px #ffe066);}
+    to{filter:drop-shadow(0 0 34px #fff3a0) drop-shadow(0 0 55px #ffd93d);}
+  }
+  @keyframes flick{
+    0%,88%,100%{opacity:1;}
+    90%{opacity:.55;}
+    92%{opacity:1;}
+    94%{opacity:.7;}
+  }
+  @keyframes deskglow{
+    from{filter:drop-shadow(0 0 10px #00f7ff);}
+    to{filter:drop-shadow(0 0 28px #a855f7);}
+  }
+
+  .name{font-size:1.05rem;font-weight:800;letter-spacing:1px;}
+  .state{font-size:.82rem;letter-spacing:2px;color:#8b88b8;font-weight:700;}
+  .card.active .state{color:#00ff88;text-shadow:0 0 12px rgba(0,255,136,.8);}
 
   /* ================= TOGGLE ================= */
   .sw{
-    width:56px;height:28px;border-radius:999px;position:relative;
+    width:70px;height:35px;border-radius:999px;position:relative;
     background:rgba(255,255,255,.14);transition:.3s;flex-shrink:0;
   }
   .sw::before{
-    content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;
-    border-radius:50%;background:#fff;transition:.3s cubic-bezier(.4,1.6,.6,1);
-    box-shadow:0 2px 6px rgba(0,0,0,.4);
+    content:'';position:absolute;top:4px;left:4px;width:27px;height:27px;
+    border-radius:50%;background:#fff;transition:.32s cubic-bezier(.4,1.6,.6,1);
+    box-shadow:0 2px 8px rgba(0,0,0,.45);
   }
   .card.active .sw{background:linear-gradient(90deg,#00c896,#00f7ff);
-    box-shadow:0 0 16px rgba(0,200,150,.7);}
-  .card.active .sw::before{left:31px;}
+    box-shadow:0 0 20px rgba(0,200,150,.75);}
+  .card.active .sw::before{left:39px;}
 
   /* ================= ALL BUTTONS ================= */
-  .allrow{display:flex;gap:12px;width:100%;margin-top:16px;}
+  .allrow{display:flex;gap:14px;width:100%;margin-top:20px;}
   .allbtn{
-    flex:1;padding:15px;border:none;border-radius:16px;
-    font-size:.95rem;font-weight:800;letter-spacing:.5px;cursor:pointer;
-    transition:transform .2s, box-shadow .3s;
+    flex:1;padding:20px 12px;border:none;border-radius:20px;
+    font-size:1.08rem;font-weight:900;letter-spacing:.8px;cursor:pointer;
+    transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .3s;
+    position:relative;overflow:hidden;
   }
-  .allbtn:active{transform:scale(.95);}
+  .allbtn:active{transform:scale(.93);}
   .allbtn.on{background:linear-gradient(135deg,#00c896,#00f7ff);color:#04121a;
-    box-shadow:0 8px 26px rgba(0,200,150,.4);}
+    box-shadow:0 10px 30px rgba(0,200,150,.45);
+    animation:breathe 2.4s ease-in-out infinite alternate;}
   .allbtn.off{background:linear-gradient(135deg,#ff4466,#a855f7);color:#fff;
-    box-shadow:0 8px 26px rgba(255,68,102,.35);}
+    box-shadow:0 10px 30px rgba(255,68,102,.40);}
+  @keyframes breathe{
+    from{box-shadow:0 10px 26px rgba(0,200,150,.35);}
+    to{box-shadow:0 10px 40px rgba(0,247,255,.65);}
+  }
 
-  .foot{margin-top:22px;font-size:.68rem;letter-spacing:2px;color:#5c5985;}
+  .foot{margin-top:26px;font-size:.72rem;letter-spacing:2.5px;color:#5c5985;}
+
+  /* ================= RIPPLE ================= */
+  .ripple{
+    position:absolute;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle,rgba(0,247,255,.55),transparent 70%);
+    transform:scale(0);animation:rip .65s ease-out forwards;
+  }
+  @keyframes rip{to{transform:scale(3.4);opacity:0;}}
 
   /* ================= FLYING BOX ================= */
   .flyer{
     position:fixed;z-index:9000;pointer-events:none;
-    display:flex;align-items:center;gap:8px;
-    padding:12px 20px;border-radius:16px;
-    background:linear-gradient(135deg,rgba(0,247,255,.95),rgba(0,200,150,.95));
-    color:#04121a;font-weight:800;font-size:.85rem;letter-spacing:.5px;
-    box-shadow:0 0 30px rgba(0,247,255,.8),0 10px 30px rgba(0,0,0,.5);
-    border:1px solid rgba(255,255,255,.5);
-    transform:translate(-50%,-50%) scale(.5);
+    display:flex;align-items:center;gap:10px;
+    padding:16px 26px;border-radius:20px;
+    background:linear-gradient(135deg,rgba(0,247,255,.96),rgba(0,200,150,.96));
+    color:#04121a;font-weight:900;font-size:1.02rem;letter-spacing:.8px;
+    box-shadow:0 0 36px rgba(0,247,255,.85),0 12px 34px rgba(0,0,0,.55);
+    border:1.5px solid rgba(255,255,255,.55);
+    transform:translate(-50%,-50%) scale(.4);
     opacity:0;
     transition:transform 1.05s cubic-bezier(.22,.8,.3,1), opacity 1.05s ease;
     white-space:nowrap;
@@ -172,7 +222,8 @@
 
   /* ================= PARTICLES ================= */
   .particles{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
-  .particle{position:absolute;border-radius:50%;background:#00f7ff;animation:float linear infinite;}
+  .particle{position:absolute;border-radius:50%;background:#00f7ff;
+    animation:float linear infinite;}
   @keyframes float{
     0%{transform:translateY(105vh) scale(.4);opacity:0;}
     12%{opacity:.9;}
@@ -202,29 +253,29 @@
   <div id="mqttStatus" class="status"><i></i><span>Connecting...</span></div>
 
   <div class="grid">
-    <div class="card" id="card_tv" onclick="toggle('tv')">
-      <div class="ico">📺</div>
+    <div class="card" id="card_tv" onclick="toggle('tv',event)">
+      <div class="ico flick">📺</div>
       <div class="name">TV</div>
       <div class="state" id="st_tv">OFF</div>
       <div class="sw"></div>
     </div>
 
-    <div class="card" id="card_desk" onclick="toggle('desk')">
-      <div class="ico">🖥️</div>
+    <div class="card" id="card_desk" onclick="toggle('desk',event)">
+      <div class="ico deskglow">🖥️</div>
       <div class="name">DESKTOP</div>
       <div class="state" id="st_desk">OFF</div>
       <div class="sw"></div>
     </div>
 
-    <div class="card" id="card_fan" onclick="toggle('fan')">
-      <div class="ico">🌀</div>
+    <div class="card" id="card_fan" onclick="toggle('fan',event)">
+      <div class="ico spin">🌀</div>
       <div class="name">FAN</div>
       <div class="state" id="st_fan">OFF</div>
       <div class="sw"></div>
     </div>
 
-    <div class="card" id="card_light" onclick="toggle('light')">
-      <div class="ico">💡</div>
+    <div class="card" id="card_light" onclick="toggle('light',event)">
+      <div class="ico bulb">💡</div>
       <div class="name">LIGHT</div>
       <div class="state" id="st_light">OFF</div>
       <div class="sw"></div>
@@ -232,8 +283,8 @@
   </div>
 
   <div class="allrow">
-    <button class="allbtn on"  onclick="allCmd('all_on')">⚡ ALL ON</button>
-    <button class="allbtn off" onclick="allCmd('all_off')">⛔ ALL OFF</button>
+    <button class="allbtn on"  onclick="allCmd('all_on',event)">⚡ ALL ON</button>
+    <button class="allbtn off" onclick="allCmd('all_off',event)">⛔ ALL OFF</button>
   </div>
 
   <div class="foot">ESP32 · MQTT · GITHUB PAGES</div>
@@ -246,6 +297,13 @@
 const TOPIC_CMD  = "dheeraj_emo_hub_9921/home/cmd";
 const TOPIC_STAT = "dheeraj_emo_hub_9921/home/status";
 const BROKER     = "wss://broker.emqx.io:8084/mqtt";
+
+/* ============================================================
+   🔁 SWAP FIX — hardware me FAN aur LIGHT ulte jud gaye the
+   fan button dabane pe ESP32 ko "light_on" jaata hai
+   aur ESP32 se "light" state ko hum FAN ke roop me dikhate hain
+   ============================================================ */
+const SWAP = { tv:"tv", desk:"desk", fan:"light", light:"fan" };
 
 let client = null;
 const state = { tv:false, desk:false, fan:false, light:false };
@@ -261,7 +319,8 @@ window.addEventListener('load', () => {
   setTimeout(() => {
     document.getElementById('boot').classList.add('hide');
     setTimeout(() => {
-      document.getElementById('boot').remove();
+      const b = document.getElementById('boot');
+      if (b) b.remove();
       document.getElementById('app').classList.add('show');
       connectMQTT();
     }, 750);
@@ -270,7 +329,7 @@ window.addEventListener('load', () => {
 
 function createParticles() {
   const box = document.getElementById('particles');
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < 30; i++) {
     const p = document.createElement('div');
     p.className = 'particle';
     const size = 2 + Math.random() * 4;
@@ -302,10 +361,11 @@ function connectMQTT() {
     if (topic !== TOPIC_STAT) return;
     try {
       const d = JSON.parse(payload.toString());
-      state.tv    = !!d.tv;
-      state.desk  = !!d.desk;
-      state.fan   = !!d.fan;
-      state.light = !!d.light;
+      // 🔁 SWAP ke saath padho
+      state.tv    = !!d[SWAP.tv];
+      state.desk  = !!d[SWAP.desk];
+      state.fan   = !!d[SWAP.fan];
+      state.light = !!d[SWAP.light];
       updateUI();
     } catch (e) {}
   });
@@ -322,17 +382,44 @@ function send(cmd) {
   return false;
 }
 
-function toggle(name) {
-  const newVal = !state[name];
-  state[name] = newVal;
-  updateUI();
-  launchFlyer(name, newVal ? "ON" : "OFF");
-  send(name + (newVal ? "_on" : "_off"));
+function ripple(el, ev) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const size = Math.max(r.width, r.height);
+  const rp = document.createElement('span');
+  rp.className = 'ripple';
+  const x = ev && ev.clientX ? ev.clientX - r.left : r.width / 2;
+  const y = ev && ev.clientY ? ev.clientY - r.top  : r.height / 2;
+  rp.style.width = rp.style.height = size + 'px';
+  rp.style.left = (x - size / 2) + 'px';
+  rp.style.top  = (y - size / 2) + 'px';
+  el.appendChild(rp);
+  setTimeout(() => rp.remove(), 700);
 }
 
-function allCmd(cmd) {
+function toggle(name, ev) {
+  const newVal = !state[name];
+  state[name] = newVal;
+
+  const card = document.getElementById('card_' + name);
+  ripple(card, ev);
+  card.classList.remove('press');
+  void card.offsetWidth;
+  card.classList.add('press');
+  if (navigator.vibrate) navigator.vibrate(18);
+
+  updateUI();
+  launchFlyer(name, newVal ? "ON" : "OFF");
+
+  // 🔁 SWAP ke saath bhejo
+  send(SWAP[name] + (newVal ? "_on" : "_off"));
+}
+
+function allCmd(cmd, ev) {
   const on = (cmd === "all_on");
   state.tv = state.desk = state.fan = state.light = on;
+  ripple(ev && ev.currentTarget, ev);
+  if (navigator.vibrate) navigator.vibrate([15, 30, 15]);
   updateUI();
   ["tv","desk","fan","light"].forEach((n, i) => launchFlyer(n, on ? "ON" : "OFF", i * 90));
   send(cmd);
@@ -366,14 +453,14 @@ function launchFlyer(name, statusText, delay) {
       setTimeout(() => {
         fly.classList.add('go');
         setTimeout(() => fly.remove(), 1100);
-      }, 120);
+      }, 140);
     });
   }, delay || 0);
 }
 
 document.querySelectorAll('.card').forEach(card => {
   card.addEventListener('touchstart', () => {
-    if (navigator.vibrate) navigator.vibrate(12);
+    if (navigator.vibrate) navigator.vibrate(10);
   }, { passive: true });
 });
 </script>
